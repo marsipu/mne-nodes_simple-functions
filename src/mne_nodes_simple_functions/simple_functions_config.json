@@ -135,10 +135,8 @@
         },
         "parameters": {
             "condition": {
-                "description": "The condition to compute the evoked response for. If None, the first condition will be used.",
-                "none_select": true,
-                "default": null,
-                "gui": "StringGui"
+                "default": [],
+                "gui": "ConditionGui"
             }
         },
         "outputs": {
@@ -152,7 +150,7 @@
         "target": "file",
         "category": "simple_functions",
         "sub_category": null,
-        "description": "Compute the evoked response for a specific condition.",
+        "description": "Compute the evoked response of each selected condition.",
         "module_name": null,
         "class_name": null
     },
@@ -421,5 +419,34 @@
         "module_name": null,
         "class_name": null,
         "uses_freesurfer": false
+    },
+    "plot_compare_evokeds": {
+        "inputs": {
+            "evoked": {
+                "accepted_ports": [
+                    "evoked"
+                ],
+                "optional": false,
+                "read": "read_evokeds",
+                "read_kwargs": {
+                    "condition": 0
+                },
+                "all_conditions": true
+            }
+        },
+        "parameters": {},
+        "outputs": {
+            "fig": {
+                "accepted_ports": [
+                    "fig"
+                ]
+            }
+        },
+        "target": "file",
+        "category": "simple_functions",
+        "sub_category": null,
+        "description": "Compare the evoked responses of all conditions in one plot.",
+        "module_name": null,
+        "class_name": null
     }
 }

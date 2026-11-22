@@ -55,10 +55,13 @@ def make_epochs(raw, events, event_id, tmin=-0.5, tmax=1, baseline=None):
     ----------
     raw : mne.io.Raw
         The raw data to create epochs from.
-    events : array-like | None
-        The events array. If None, events will be automatically detected from the annotations in raw data.
-    event_id : dict | None
-        The event ID mapping. If None, it will be automatically determined from the annotations in raw data.
+    events : array, shape (n_events, 3)
+        The events, e.g. of the recording from the input node or found with
+        find_events.
+    event_id : dict
+        The event names and their values, e.g. from the input node. For events
+        found with find_events, name their values in BIDS > Events and
+        conditions.
     tmin : float
         The start time before each event.
     tmax : float
@@ -75,30 +78,50 @@ def make_epochs(raw, events, event_id, tmin=-0.5, tmax=1, baseline=None):
     epochs = Epochs(raw, events, event_id, tmin=tmin, tmax=tmax, baseline=baseline)
     return epochs
 
-def compute_evoked(epochs, condition: str | None = None):
-    """Compute the evoked response for a specific condition.
+def compute_evoked(epochs, condition):
+    """Compute the evoked response of each selected condition.
 
     Parameters
     ----------
     epochs : mne.Epochs
         The epochs to compute the evoked response from.
-    condition : str | None
-        The condition to compute the evoked response for. If None, the first condition will be used.
+    condition : Condition
+        The condition to compute the evoked response for. Select conditions
+        defined in BIDS > Events and conditions; the node and the following
+        nodes run once per condition. Without a selection, all trials are
+        averaged.
 
     Returns
     -------
     evoked : mne.Evoked
-        The computed evoked response.
+        The evoked response of the condition.
     """
-    if condition is None:
-        evoked = epochs.average()
-    else:
-        evoked = epochs[condition].average()
+    # mne-nodes passes one condition per call.
+    evoked = condition.select(epochs).average()
+    evoked.comment = condition.name
     return evoked
 
 def plot_evokeds(evoked):
     fig = evoked.plot()
     return fig
+
+def plot_compare_evokeds(evoked):
+    """Compare the evoked responses of all conditions in one plot.
+
+    Parameters
+    ----------
+    evoked : dict
+        The evoked responses by condition name.
+
+    Returns
+    -------
+    fig : matplotlib.figure.Figure
+        The figure comparing the conditions.
+    """
+    from mne.viz import plot_compare_evokeds as plot_compare
+
+    figs = plot_compare(dict(evoked), show=False)
+    return figs[0]
 
 def make_noise_covariance_raw(raw):
     from mne import compute_raw_covariance

@@ -11,6 +11,17 @@ For local loading without installation, select
 `src/mne_nodes_simple_functions/simple_functions_config.json` using
 **Plugins > Load Plugin from Path**.
 
+## Events and conditions
+
+`make_epochs` needs `events` and `event_id`. Connect them to the input node if
+the recordings' `_events.tsv` has trial types. Otherwise, find the events with
+`get_events` and name their values in **BIDS > Events and conditions**.
+
+Define conditions there, too, and select them in `compute_evoked`. It computes
+one evoked response per condition, and the following nodes, e.g. source
+estimates and plots, run once per condition. `plot_compare_evokeds` plots all
+conditions together.
+
 ## EEG inverse modeling
 
 For combined MEG/EEG source modeling, insert `average_reference_raw` before
