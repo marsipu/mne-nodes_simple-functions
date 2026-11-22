@@ -2,14 +2,26 @@
     "average_reference_raw": {
         "inputs": {
             "raw": {
-                "accepted_ports": ["raw"],
+                "accepted_ports": [
+                    "raw"
+                ],
                 "optional": false
             }
         },
         "parameters": {},
         "outputs": {
-            "raw": {"accepted_ports": ["raw"]},
-            "info": {"accepted_ports": ["info"]}
+            "raw": {
+                "accepted_ports": [
+                    "raw"
+                ],
+                "write": "Raw.save"
+            },
+            "info": {
+                "accepted_ports": [
+                    "info"
+                ],
+                "write": "write_info"
+            }
         },
         "target": "file",
         "category": "simple_functions",
@@ -45,7 +57,8 @@
             "raw": {
                 "accepted_ports": [
                     "raw"
-                ]
+                ],
+                "write": "Raw.save"
             }
         },
         "target": "file",
@@ -67,7 +80,8 @@
                 "accepted_ports": [
                     "events"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_events"
             },
             "event_id": {
                 "accepted_ports": [
@@ -98,7 +112,8 @@
             "epochs": {
                 "accepted_ports": [
                     "epochs"
-                ]
+                ],
+                "write": "Epochs.save"
             }
         },
         "target": "file",
@@ -114,7 +129,8 @@
                 "accepted_ports": [
                     "epochs"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_epochs"
             }
         },
         "parameters": {
@@ -129,7 +145,8 @@
             "evoked": {
                 "accepted_ports": [
                     "evoked"
-                ]
+                ],
+                "write": "write_evokeds"
             }
         },
         "target": "file",
@@ -153,7 +170,8 @@
             "events": {
                 "accepted_ports": [
                     "events"
-                ]
+                ],
+                "write": "write_events"
             }
         },
         "target": "file",
@@ -177,7 +195,8 @@
             "noise_cov": {
                 "accepted_ports": [
                     "noise_cov"
-                ]
+                ],
+                "write": "write_cov"
             }
         },
         "target": "file",
@@ -194,7 +213,8 @@
                 "accepted_ports": [
                     "epochs"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_epochs"
             }
         },
         "parameters": {},
@@ -202,7 +222,8 @@
             "noise_cov": {
                 "accepted_ports": [
                     "noise_cov"
-                ]
+                ],
+                "write": "write_cov"
             }
         },
         "target": "file",
@@ -239,7 +260,8 @@
             "fwd": {
                 "accepted_ports": [
                     "fwd"
-                ]
+                ],
+                "write": "write_forward_solution"
             }
         },
         "target": "file",
@@ -262,13 +284,15 @@
                 "accepted_ports": [
                     "fwd"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_forward_solution"
             },
             "noise_cov": {
                 "accepted_ports": [
                     "noise_cov"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_cov"
             }
         },
         "parameters": {},
@@ -276,7 +300,8 @@
             "inv": {
                 "accepted_ports": [
                     "inv"
-                ]
+                ],
+                "write": "write_inverse_operator"
             }
         },
         "target": "file",
@@ -293,13 +318,18 @@
                 "accepted_ports": [
                     "evoked"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_evokeds",
+                "read_kwargs": {
+                    "condition": 0
+                }
             },
             "inv": {
                 "accepted_ports": [
                     "inv"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_inverse_operator"
             }
         },
         "parameters": {
@@ -320,7 +350,12 @@
             "stc": {
                 "accepted_ports": [
                     "stc"
-                ]
+                ],
+                "write": "SourceEstimate.save",
+                "write_kwargs": {
+                    "ftype": "h5"
+                },
+                "extension": ".h5"
             }
         },
         "target": "file",
@@ -337,7 +372,11 @@
                 "accepted_ports": [
                     "evoked"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_evokeds",
+                "read_kwargs": {
+                    "condition": 0
+                }
             }
         },
         "parameters": {},
@@ -362,7 +401,9 @@
                 "accepted_ports": [
                     "stc"
                 ],
-                "optional": false
+                "optional": false,
+                "read": "read_source_estimate",
+                "extension": ".h5"
             }
         },
         "parameters": {},
