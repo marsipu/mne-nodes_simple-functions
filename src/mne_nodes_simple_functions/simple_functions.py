@@ -48,7 +48,7 @@ def get_events(raw):
 
 find_events = get_events
 
-def make_epochs(raw, events=None, event_id=None, tmin=-0.5, tmax=1, baseline=None):
+def make_epochs(raw, events, event_id, tmin=-0.5, tmax=1, baseline=None):
     """Create epochs from raw data.
 
     Parameters
@@ -71,9 +71,7 @@ def make_epochs(raw, events=None, event_id=None, tmin=-0.5, tmax=1, baseline=Non
     epochs : mne.Epochs
         The created epochs.
     """
-    from mne import Epochs, events_from_annotations
-    if events is None or event_id is None:
-        events, event_id = events_from_annotations(raw)
+    from mne import Epochs
     epochs = Epochs(raw, events, event_id, tmin=tmin, tmax=tmax, baseline=baseline)
     return epochs
 
