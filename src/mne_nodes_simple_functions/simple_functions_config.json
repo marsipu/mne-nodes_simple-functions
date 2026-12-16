@@ -1,384 +1,276 @@
 {
-    "average_reference_raw": {
-        "inputs": {
-            "raw": {
-                "accepted_ports": ["raw"],
-                "optional": false
-            }
-        },
-        "parameters": {},
-        "outputs": {
-            "raw": {"accepted_ports": ["raw"]},
-            "info": {"accepted_ports": ["info"]}
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "Add an EEG average-reference projector before epoching and source modeling.",
-        "module_name": null,
-        "class_name": null
-    },
-    "filter_raw": {
-        "inputs": {
-            "raw": {
-                "accepted_ports": [
-                    "raw"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {
-            "l_freq": {
-                "description": "The low cutoff frequency. If None, no high-pass filtering is applied.",
-                "none_select": true,
-                "default": null,
-                "gui": "FloatGui"
-            },
-            "h_freq": {
-                "description": "The high cutoff frequency. If None, no low-pass filtering is applied.",
-                "none_select": true,
-                "default": null,
-                "gui": "FloatGui"
-            }
-        },
-        "outputs": {
-            "raw": {
-                "accepted_ports": [
-                    "raw"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "Filter raw data.",
-        "module_name": null,
-        "class_name": null
-    },
-    "make_epochs": {
-        "inputs": {
-            "raw": {
-                "accepted_ports": [
-                    "raw"
-                ],
-                "optional": false
-            },
-            "events": {
-                "accepted_ports": [
-                    "events"
-                ],
-                "optional": false
-            },
-            "event_id": {
-                "accepted_ports": [
-                    "event_id"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {
-            "tmin": {
-                "description": "The start time before each event. If None, no baseline correction is applied.",
-                "default": -0.5,
-                "gui": "FloatGui"
-            },
-            "tmax": {
-                "description": "The end time after each event.",
-                "default": 1,
-                "gui": "FloatGui"
-            },
-            "baseline": {
-                "description": "The time interval to use for baseline correction. If None, no baseline correction is applied.",
-                "none_select": true,
-                "default": null,
-                "gui": "TupleGui"
-            }
-        },
-        "outputs": {
-            "epochs": {
-                "accepted_ports": [
-                    "epochs"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "Create epochs from raw data.",
-        "module_name": null,
-        "class_name": null
-    },
-    "compute_evoked": {
-        "inputs": {
-            "epochs": {
-                "accepted_ports": [
-                    "epochs"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {
-            "condition": {
-                "description": "The condition to compute the evoked response for. If None, the first condition will be used.",
-                "none_select": true,
-                "default": null,
-                "gui": "StringGui"
-            }
-        },
-        "outputs": {
-            "evoked": {
-                "accepted_ports": [
-                    "evoked"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "Compute the evoked response for a specific condition.",
-        "module_name": null,
-        "class_name": null
-    },
-    "get_events": {
-        "inputs": {
-            "raw": {
-                "accepted_ports": [
-                    "raw"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {},
-        "outputs": {
-            "events": {
-                "accepted_ports": [
-                    "events"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "Find events in raw data.",
-        "module_name": null,
-        "class_name": null
-    },
-    "make_noise_covariance_raw": {
-        "inputs": {
-            "raw": {
-                "accepted_ports": [
-                    "raw"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {},
-        "outputs": {
-            "noise_cov": {
-                "accepted_ports": [
-                    "noise_cov"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "",
-        "module_name": null,
-        "class_name": null,
-        "uses_freesurfer": false
-    },
-    "make_noise_covariance_epochs": {
-        "inputs": {
-            "epochs": {
-                "accepted_ports": [
-                    "epochs"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {},
-        "outputs": {
-            "noise_cov": {
-                "accepted_ports": [
-                    "noise_cov"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "",
-        "module_name": null,
-        "class_name": null,
-        "uses_freesurfer": false
-    },
-    "get_forward_solution": {
-        "inputs": {
-            "info": {
-                "accepted_ports": [
-                    "info"
-                ],
-                "optional": false
-            },
-            "trans": {
-                "accepted_ports": [
-                    "trans"
-                ],
-                "optional": false
-            },
-            "subject": {
-                "accepted_ports": [
-                    "subject"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {},
-        "outputs": {
-            "fwd": {
-                "accepted_ports": [
-                    "fwd"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "",
-        "module_name": null,
-        "class_name": null,
-        "uses_freesurfer": false
-    },
-    "get_inverse_operator": {
-        "inputs": {
-            "info": {
-                "accepted_ports": [
-                    "info"
-                ],
-                "optional": false
-            },
-            "fwd": {
-                "accepted_ports": [
-                    "fwd"
-                ],
-                "optional": false
-            },
-            "noise_cov": {
-                "accepted_ports": [
-                    "noise_cov"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {},
-        "outputs": {
-            "inv": {
-                "accepted_ports": [
-                    "inv"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "",
-        "module_name": null,
-        "class_name": null,
-        "uses_freesurfer": false
-    },
-    "make_source_estimate": {
-        "inputs": {
-            "evoked": {
-                "accepted_ports": [
-                    "evoked"
-                ],
-                "optional": false
-            },
-            "inv": {
-                "accepted_ports": [
-                    "inv"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {
-            "method": {
-                "description": "",
-                "default": "dSPM",
-                "gui": "ComboGui",
-                "editable": false,
-                "options": [
-                    "MNE",
-                    "dSPM",
-                    "eLORETA",
-                    "sLORETA"
-                ]
-            }
-        },
-        "outputs": {
-            "stc": {
-                "accepted_ports": [
-                    "stc"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "",
-        "module_name": null,
-        "class_name": null,
-        "uses_freesurfer": false
-    },
-    "plot_evokeds": {
-        "inputs": {
-            "evoked": {
-                "accepted_ports": [
-                    "evoked"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {},
-        "outputs": {
-            "fig": {
-                "accepted_ports": [
-                    "fig"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "",
-        "module_name": null,
-        "class_name": null,
-        "uses_freesurfer": false
-    },
-    "plot_source_estimate": {
-        "inputs": {
-            "stc": {
-                "accepted_ports": [
-                    "stc"
-                ],
-                "optional": false
-            }
-        },
-        "parameters": {},
-        "outputs": {
-            "fig": {
-                "accepted_ports": [
-                    "fig"
-                ]
-            }
-        },
-        "target": "file",
-        "category": "simple_functions",
-        "sub_category": null,
-        "description": "",
-        "module_name": null,
-        "class_name": null,
-        "uses_freesurfer": false
+ "average_reference_raw": {
+  "inputs": {
+   "raw": {}
+  },
+  "outputs": {
+   "raw": {
+    "write": "Raw.save"
+   },
+   "info": {
+    "write": "write_info"
+   }
+  },
+  "category": "simple_functions",
+  "description": "Add an EEG average-reference projector before epoching and source modeling.",
+  "module_name": null
+ },
+ "filter_raw": {
+  "inputs": {
+   "raw": {}
+  },
+  "parameters": {
+   "l_freq": {
+    "description": "The low cutoff frequency. If None, no high-pass filtering is applied.",
+    "none_select": true,
+    "default": null,
+    "gui": "FloatGui"
+   },
+   "h_freq": {
+    "description": "The high cutoff frequency. If None, no low-pass filtering is applied.",
+    "none_select": true,
+    "default": null,
+    "gui": "FloatGui"
+   }
+  },
+  "outputs": {
+   "raw": {
+    "write": "Raw.save"
+   }
+  },
+  "category": "simple_functions",
+  "description": "Filter raw data.",
+  "module_name": null
+ },
+ "make_epochs": {
+  "inputs": {
+   "raw": {},
+   "events": {
+    "read": "read_events"
+   },
+   "event_id": {}
+  },
+  "parameters": {
+   "tmin": {
+    "description": "The start time before each event. If None, no baseline correction is applied.",
+    "default": -0.5,
+    "gui": "FloatGui"
+   },
+   "tmax": {
+    "description": "The end time after each event.",
+    "default": 1,
+    "gui": "FloatGui"
+   },
+   "baseline": {
+    "description": "The time interval to use for baseline correction. If None, no baseline correction is applied.",
+    "none_select": true,
+    "default": null,
+    "gui": "TupleGui"
+   }
+  },
+  "outputs": {
+   "epochs": {
+    "write": "Epochs.save"
+   }
+  },
+  "category": "simple_functions",
+  "description": "Create epochs from raw data.",
+  "module_name": null
+ },
+ "compute_evoked": {
+  "inputs": {
+   "epochs": {
+    "read": "read_epochs"
+   }
+  },
+  "parameters": {
+   "condition": {
+    "default": null,
+    "gui": "ConditionGui",
+    "none_select": true,
+    "description": "The condition to compute the evoked response for. Select conditions\ndefined in BIDS > Events and conditions; the node and the following\nnodes run once per condition. Without a selection, all trials are\naveraged."
+   }
+  },
+  "outputs": {
+   "evoked": {
+    "write": "write_evokeds"
+   }
+  },
+  "category": "simple_functions",
+  "description": "Compute the evoked response of each selected condition.",
+  "module_name": null
+ },
+ "get_events": {
+  "inputs": {
+   "raw": {}
+  },
+  "outputs": {
+   "events": {
+    "write": "write_events"
+   }
+  },
+  "category": "simple_functions",
+  "description": "Find events in raw data.",
+  "module_name": null
+ },
+ "make_noise_covariance_raw": {
+  "inputs": {
+   "raw": {}
+  },
+  "outputs": {
+   "noise_cov": {
+    "write": "write_cov"
+   }
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "make_noise_covariance_epochs": {
+  "inputs": {
+   "epochs": {
+    "read": "read_epochs"
+   }
+  },
+  "outputs": {
+   "noise_cov": {
+    "write": "write_cov"
+   }
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "get_forward_solution": {
+  "inputs": {
+   "info": {},
+   "trans": {},
+   "subject": {}
+  },
+  "outputs": {
+   "fwd": {
+    "write": "write_forward_solution"
+   }
+  },
+  "category": "simple_functions",
+  "description": "Compute a forward model, reusing existing watershed BEM surfaces.",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "get_inverse_operator": {
+  "inputs": {
+   "info": {},
+   "fwd": {
+    "read": "read_forward_solution"
+   },
+   "noise_cov": {
+    "read": "read_cov"
+   }
+  },
+  "outputs": {
+   "inv": {
+    "write": "write_inverse_operator"
+   }
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "make_source_estimate": {
+  "inputs": {
+   "evoked": {
+    "read": "read_evokeds",
+    "read_kwargs": {
+     "condition": 0
     }
+   },
+   "inv": {
+    "read": "read_inverse_operator"
+   }
+  },
+  "parameters": {
+   "method": {
+    "default": "dSPM",
+    "gui": "ComboGui",
+    "editable": false,
+    "options": [
+     "MNE",
+     "dSPM",
+     "eLORETA",
+     "sLORETA"
+    ]
+   }
+  },
+  "outputs": {
+   "stc": {
+    "write": "SourceEstimate.save",
+    "write_kwargs": {
+     "ftype": "h5"
+    },
+    "extension": ".h5"
+   }
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "plot_evokeds": {
+  "inputs": {
+   "evoked": {
+    "read": "read_evokeds",
+    "read_kwargs": {
+     "condition": 0
+    }
+   }
+  },
+  "outputs": {
+   "fig": {}
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "plot_source_estimate": {
+  "inputs": {
+   "stc": {
+    "read": "read_source_estimate",
+    "extension": ".h5"
+   }
+  },
+  "outputs": {
+   "fig": {}
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "plot_evoked_comparison": {
+  "inputs": {
+   "evoked": {
+    "read": "read_evokeds",
+    "read_kwargs": {
+     "condition": 0
+    },
+    "all_conditions": true
+   }
+  },
+  "outputs": {
+   "fig": {}
+  },
+  "category": "simple_functions",
+  "description": "Compare the evoked responses of all conditions in one plot.",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "grand_average_evoked": {
+  "inputs": {
+   "evoked": {}
+  },
+  "outputs": {
+   "evoked": {}
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
+ }
 }

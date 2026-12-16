@@ -8,7 +8,7 @@ description = "These are some simple functions to get started with mne."
 requires-python = ">=3.11"
 dependencies = [
     "mne",
-    "mne-nodes",
+    "mne-nodes>=0.1.0",
     "docutils",
 ]
 dynamic = ["version"]
