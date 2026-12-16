@@ -78,14 +78,14 @@ def make_epochs(raw, events, event_id, tmin=-0.5, tmax=1, baseline=None):
     epochs = Epochs(raw, events, event_id, tmin=tmin, tmax=tmax, baseline=baseline)
     return epochs
 
-def compute_evoked(epochs, condition):
+def compute_evoked(epochs, condition=None):
     """Compute the evoked response of each selected condition.
 
     Parameters
     ----------
     epochs : mne.Epochs
         The epochs to compute the evoked response from.
-    condition : Condition
+    condition : str
         The condition to compute the evoked response for. Select conditions
         defined in BIDS > Events and conditions; the node and the following
         nodes run once per condition. Without a selection, all trials are
@@ -97,15 +97,26 @@ def compute_evoked(epochs, condition):
         The evoked response of the condition.
     """
     # mne-nodes passes one condition per call.
-    evoked = condition.select(epochs).average()
-    evoked.comment = condition.name
+    if condition is None:
+        evoked = epochs.average()
+    else:
+        evoked = epochs[condition].average()
+        evoked.comment = condition
     return evoked
+
+def grand_average_evoked(evoked):
+	from mne import grand_average
+	if not isinstance(evoked, list):
+		print("Evoked has to be a list")
+	else:
+		evoked = grand_average(evoked)
+		return evoked
 
 def plot_evokeds(evoked):
     fig = evoked.plot()
     return fig
 
-def plot_compare_evokeds(evoked):
+def plot_evoked_comparison(evoked):
     """Compare the evoked responses of all conditions in one plot.
 
     Parameters
@@ -120,8 +131,8 @@ def plot_compare_evokeds(evoked):
     """
     from mne.viz import plot_compare_evokeds as plot_compare
 
-    figs = plot_compare(dict(evoked), show=False)
-    return figs[0]
+    fig = plot_compare(dict(evoked), show=False)[0]
+    return fig
 
 def make_noise_covariance_raw(raw):
     from mne import compute_raw_covariance
