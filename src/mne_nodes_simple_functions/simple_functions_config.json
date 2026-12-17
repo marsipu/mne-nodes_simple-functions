@@ -1,4 +1,5 @@
 {
+ "format_version": 1,
  "average_reference_raw": {
   "inputs": {
    "raw": {}
@@ -65,7 +66,8 @@
     "description": "The time interval to use for baseline correction. If None, no baseline correction is applied.",
     "none_select": true,
     "default": null,
-    "gui": "TupleGui"
+    "gui": "DualTupleGui",
+    "unit": "s"
    }
   },
   "outputs": {
