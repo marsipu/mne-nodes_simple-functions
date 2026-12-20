@@ -253,14 +253,15 @@
     "read_kwargs": {
      "condition": 0
     },
-    "all_conditions": true
+    "all_conditions": true,
+    "all_routes": true
    }
   },
   "outputs": {
    "fig": {}
   },
   "category": "simple_functions",
-  "description": "Compare the evoked responses of all conditions in one plot.",
+  "description": "Compare the evoked responses of all conditions and routes in one plot.",
   "module_name": null,
   "uses_freesurfer": false
  },

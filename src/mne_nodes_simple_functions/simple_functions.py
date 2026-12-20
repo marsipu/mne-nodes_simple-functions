@@ -117,12 +117,13 @@ def plot_evokeds(evoked):
     return fig
 
 def plot_evoked_comparison(evoked):
-    """Compare the evoked responses of all conditions in one plot.
+    """Compare the evoked responses of all conditions and routes in one plot.
 
     Parameters
     ----------
     evoked : dict
-        The evoked responses by condition name.
+        The evoked responses by condition name. Names used by several routes
+        start with the route, e.g. ``compute_evoked-1/auditory``.
 
     Returns
     -------
@@ -131,7 +132,7 @@ def plot_evoked_comparison(evoked):
     """
     from mne.viz import plot_compare_evokeds as plot_compare
 
-    fig = plot_compare(dict(evoked), show=False)[0]
+    fig = plot_compare(evoked, show=False)[0]
     return fig
 
 def make_noise_covariance_raw(raw):
