@@ -274,6 +274,7 @@
   },
   "category": "simple_functions",
   "module_name": null,
-  "uses_freesurfer": false
+  "uses_freesurfer": false,
+  "target": "group"
  }
 }

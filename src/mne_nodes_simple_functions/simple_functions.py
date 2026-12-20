@@ -85,7 +85,7 @@ def compute_evoked(epochs, condition=None):
     ----------
     epochs : mne.Epochs
         The epochs to compute the evoked response from.
-    condition : str
+    condition : mne_nodes.backend.conditions.Condition
         The condition to compute the evoked response for. Select conditions
         defined in BIDS > Events and conditions; the node and the following
         nodes run once per condition. Without a selection, all trials are
@@ -100,8 +100,9 @@ def compute_evoked(epochs, condition=None):
     if condition is None:
         evoked = epochs.average()
     else:
-        evoked = epochs[condition].average()
-        evoked.comment = condition
+        # mne-nodes passes a Condition, which selects its trials.
+        evoked = condition.select(epochs).average()
+        evoked.comment = condition.name
     return evoked
 
 def grand_average_evoked(evoked):
