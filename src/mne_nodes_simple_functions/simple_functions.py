@@ -174,3 +174,8 @@ def make_source_estimate(evoked, inv, method='dSPM'):
 def plot_source_estimate(stc):
     fig = stc.plot()
     return fig
+
+def get_label_time_courses(stc, labels: list = []):
+    from mne import extract_label_time_course
+    time_courses = extract_label_time_course(stc, labels, src=stc.subject)
+    return time_courses

@@ -276,5 +276,21 @@
   "module_name": null,
   "uses_freesurfer": false,
   "target": "group"
+ },
+ "get_label_time_courses": {
+  "inputs": {
+   "stc": {}
+  },
+  "parameters": {
+   "labels": {
+    "gui": "LabelGui"
+   }
+  },
+  "outputs": {
+   "time_courses": {}
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
  }
 }
