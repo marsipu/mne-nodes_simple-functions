@@ -32,6 +32,11 @@
     "none_select": true,
     "default": null,
     "gui": "FloatGui"
+   },
+   "n_jobs": {
+    "none_select": true,
+    "default": null,
+    "gui": "MultiTypeGui"
    }
   },
   "outputs": {
@@ -126,7 +131,14 @@
   },
   "category": "simple_functions",
   "module_name": null,
-  "uses_freesurfer": false
+  "uses_freesurfer": false,
+  "parameters": {
+   "n_jobs": {
+    "none_select": true,
+    "default": null,
+    "gui": "MultiTypeGui"
+   }
+  }
  },
  "make_noise_covariance_epochs": {
   "inputs": {
@@ -141,7 +153,23 @@
   },
   "category": "simple_functions",
   "module_name": null,
-  "uses_freesurfer": false
+  "uses_freesurfer": false,
+  "parameters": {
+   "tmin": {
+    "none_select": true,
+    "default": null,
+    "gui": "MultiTypeGui"
+   },
+   "tmax": {
+    "default": 0,
+    "gui": "IntGui"
+   },
+   "n_jobs": {
+    "none_select": true,
+    "default": null,
+    "gui": "MultiTypeGui"
+   }
+  }
  },
  "get_forward_solution": {
   "inputs": {
@@ -157,7 +185,14 @@
   "category": "simple_functions",
   "description": "Compute a forward model, reusing existing watershed BEM surfaces.",
   "module_name": null,
-  "uses_freesurfer": false
+  "uses_freesurfer": false,
+  "parameters": {
+   "n_jobs": {
+    "none_select": true,
+    "default": null,
+    "gui": "MultiTypeGui"
+   }
+  }
  },
  "get_inverse_operator": {
   "inputs": {
@@ -283,11 +318,23 @@
   },
   "parameters": {
    "labels": {
-    "gui": "LabelGui"
+    "gui": "LabelGui",
+    "default": []
    }
   },
   "outputs": {
    "time_courses": {}
+  },
+  "category": "simple_functions",
+  "module_name": null,
+  "uses_freesurfer": false
+ },
+ "plot_label_time_courses": {
+  "inputs": {
+   "time_courses": {}
+  },
+  "outputs": {
+   "fig": {}
   },
   "category": "simple_functions",
   "module_name": null,

@@ -9,7 +9,7 @@ def average_reference_raw(raw):
     return raw, info
 
 
-def filter_raw(raw, l_freq=None, h_freq=None):
+def filter_raw(raw, l_freq=None, h_freq=None, n_jobs=None):
     """Filter raw data.
 
     Parameters
@@ -26,7 +26,7 @@ def filter_raw(raw, l_freq=None, h_freq=None):
     raw : mne.io.Raw
         The filtered raw data.
     """
-    raw = raw.filter(l_freq=l_freq, h_freq=h_freq, n_jobs=-1)
+    raw = raw.filter(l_freq=l_freq, h_freq=h_freq, n_jobs=n_jobs)
     return raw
 
 def get_events(raw):
@@ -136,17 +136,17 @@ def plot_evoked_comparison(evoked):
     fig = plot_compare(evoked, show=False)[0]
     return fig
 
-def make_noise_covariance_raw(raw):
+def make_noise_covariance_raw(raw, n_jobs=None):
     from mne import compute_raw_covariance
-    noise_cov = compute_raw_covariance(raw, n_jobs=-1)
+    noise_cov = compute_raw_covariance(raw, n_jobs=n_jobs)
     return noise_cov
 
-def make_noise_covariance_epochs(epochs):
+def make_noise_covariance_epochs(epochs, tmin=None, tmax=0, n_jobs=None):
     from mne import compute_covariance
-    noise_cov = compute_covariance(epochs, n_jobs=-1)
+    noise_cov = compute_covariance(epochs, tmin=tmin, tmax=tmax, n_jobs=n_jobs)
     return noise_cov
 
-def get_forward_solution(info, trans, subject):
+def get_forward_solution(info, trans, subject, n_jobs=None):
     """Compute a forward model, reusing existing watershed BEM surfaces."""
     from mne import (
         make_bem_model,
@@ -155,7 +155,7 @@ def get_forward_solution(info, trans, subject):
         setup_source_space,
     )
 
-    src = setup_source_space(subject, n_jobs=-1)
+    src = setup_source_space(subject, n_jobs=n_jobs)
     bem_model = make_bem_model(subject)
     bem_solution = make_bem_solution(bem_model)
     fwd = make_forward_solution(info, trans, src, bem_solution)
@@ -179,3 +179,13 @@ def get_label_time_courses(stc, labels: list = []):
     from mne import extract_label_time_course
     time_courses = extract_label_time_course(stc, labels, src=stc.subject)
     return time_courses
+
+def plot_label_time_courses(time_courses):
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots()
+    for i, tc in enumerate(time_courses):
+        ax.plot(tc.T, label=f'Label {i}')
+    ax.set_xlabel('Time (samples)')
+    ax.set_ylabel('Amplitude')
+    ax.legend()
+    return fig
