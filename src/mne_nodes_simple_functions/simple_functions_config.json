@@ -251,46 +251,6 @@
   "module_name": null,
   "uses_freesurfer": false
  },
- "plot_evokeds": {
-  "inputs": {
-   "evoked": {
-    "read": "read_evokeds",
-    "read_kwargs": {
-     "condition": 0
-    }
-   }
-  },
-  "category": "simple_functions",
-  "module_name": null,
-  "uses_freesurfer": false
- },
- "plot_source_estimate": {
-  "inputs": {
-   "stc": {
-    "read": "read_source_estimate",
-    "extension": ".h5"
-   }
-  },
-  "category": "simple_functions",
-  "module_name": null,
-  "uses_freesurfer": false
- },
- "plot_evoked_comparison": {
-  "inputs": {
-   "evoked": {
-    "read": "read_evokeds",
-    "read_kwargs": {
-     "condition": 0
-    },
-    "all_conditions": true,
-    "all_routes": true
-   }
-  },
-  "category": "simple_functions",
-  "description": "Compare the evoked responses of all conditions and routes in one plot.",
-  "module_name": null,
-  "uses_freesurfer": false
- },
  "grand_average_evoked": {
   "inputs": {
    "evoked": {}
@@ -314,14 +274,6 @@
    }
   },
   "outputs": {
-   "time_courses": {}
-  },
-  "category": "simple_functions",
-  "module_name": null,
-  "uses_freesurfer": false
- },
- "plot_label_time_courses": {
-  "inputs": {
    "time_courses": {}
   },
   "category": "simple_functions",
