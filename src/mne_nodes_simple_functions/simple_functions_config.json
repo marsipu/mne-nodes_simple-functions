@@ -260,9 +260,6 @@
     }
    }
   },
-  "outputs": {
-   "fig": {}
-  },
   "category": "simple_functions",
   "module_name": null,
   "uses_freesurfer": false
@@ -273,9 +270,6 @@
     "read": "read_source_estimate",
     "extension": ".h5"
    }
-  },
-  "outputs": {
-   "fig": {}
   },
   "category": "simple_functions",
   "module_name": null,
@@ -291,9 +285,6 @@
     "all_conditions": true,
     "all_routes": true
    }
-  },
-  "outputs": {
-   "fig": {}
   },
   "category": "simple_functions",
   "description": "Compare the evoked responses of all conditions and routes in one plot.",
@@ -332,9 +323,6 @@
  "plot_label_time_courses": {
   "inputs": {
    "time_courses": {}
-  },
-  "outputs": {
-   "fig": {}
   },
   "category": "simple_functions",
   "module_name": null,
