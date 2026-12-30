@@ -19,8 +19,13 @@ the recordings' `_events.tsv` has trial types. Otherwise, find the events with
 
 Define conditions there, too, and select them in `compute_evoked`. It computes
 one evoked response per condition, and the following nodes, e.g. source
-estimates and plots, run once per condition. `plot_compare_evokeds` plots all
-conditions together.
+estimates and plots, run once per condition.
+
+## Plots
+
+Use the **plot** node of mne-nodes for all results, e.g. evoked data, source estimates
+and the arrays of `get_label_time_courses`. Its view **Compare conditions** plots the
+evoked data of all conditions together.
 
 ## EEG inverse modeling
 

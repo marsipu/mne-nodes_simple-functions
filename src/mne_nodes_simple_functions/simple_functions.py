@@ -113,29 +113,6 @@ def grand_average_evoked(evoked):
 		evoked = grand_average(evoked)
 		return evoked
 
-def plot_evokeds(evoked):
-    fig = evoked.plot()
-    return fig
-
-def plot_evoked_comparison(evoked):
-    """Compare the evoked responses of all conditions and routes in one plot.
-
-    Parameters
-    ----------
-    evoked : dict
-        The evoked responses by condition name. Names used by several routes
-        start with the route, e.g. ``compute_evoked-1/auditory``.
-
-    Returns
-    -------
-    fig : matplotlib.figure.Figure
-        The figure comparing the conditions.
-    """
-    from mne.viz import plot_compare_evokeds as plot_compare
-
-    fig = plot_compare(evoked, show=False)[0]
-    return fig
-
 def make_noise_covariance_raw(raw, n_jobs=None):
     from mne import compute_raw_covariance
     noise_cov = compute_raw_covariance(raw, n_jobs=n_jobs)
@@ -171,21 +148,7 @@ def make_source_estimate(evoked, inv, method='dSPM'):
     stc = apply_inverse(evoked, inv, lambda2=1.0 / 9.0, method=method)
     return stc
 
-def plot_source_estimate(stc):
-    fig = stc.plot()
-    return fig
-
 def get_label_time_courses(stc, labels: list = []):
     from mne import extract_label_time_course
     time_courses = extract_label_time_course(stc, labels, src=stc.subject)
     return time_courses
-
-def plot_label_time_courses(time_courses):
-    import matplotlib.pyplot as plt
-    fig, ax = plt.subplots()
-    for i, tc in enumerate(time_courses):
-        ax.plot(tc.T, label=f'Label {i}')
-    ax.set_xlabel('Time (samples)')
-    ax.set_ylabel('Amplitude')
-    ax.legend()
-    return fig
