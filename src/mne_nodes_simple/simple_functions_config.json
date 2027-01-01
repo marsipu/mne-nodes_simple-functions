@@ -12,7 +12,7 @@
     "write": "write_info"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "description": "Add an EEG average-reference projector before epoching and source modeling.",
   "module_name": null
  },
@@ -44,7 +44,7 @@
     "write": "Raw.save"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "description": "Filter raw data.",
   "module_name": null
  },
@@ -80,7 +80,7 @@
     "write": "Epochs.save"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "description": "Create epochs from raw data.",
   "module_name": null
  },
@@ -103,7 +103,7 @@
     "write": "write_evokeds"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "description": "Compute the evoked response of each selected condition.",
   "module_name": null
  },
@@ -116,7 +116,7 @@
     "write": "write_events"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "description": "Find events in raw data.",
   "module_name": null
  },
@@ -129,7 +129,7 @@
     "write": "write_cov"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "module_name": null,
   "uses_freesurfer": false,
   "parameters": {
@@ -151,7 +151,7 @@
     "write": "write_cov"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "module_name": null,
   "uses_freesurfer": false,
   "parameters": {
@@ -182,7 +182,7 @@
     "write": "write_forward_solution"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "description": "Compute a forward model, reusing existing watershed BEM surfaces.",
   "module_name": null,
   "uses_freesurfer": false,
@@ -209,7 +209,7 @@
     "write": "write_inverse_operator"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "module_name": null,
   "uses_freesurfer": false
  },
@@ -247,7 +247,7 @@
     "extension": ".h5"
    }
   },
-  "category": "simple_functions",
+  "category": "simple",
   "module_name": null,
   "uses_freesurfer": false
  },
@@ -258,7 +258,7 @@
   "outputs": {
    "evoked": {}
   },
-  "category": "simple_functions",
+  "category": "simple",
   "module_name": null,
   "uses_freesurfer": false,
   "target": "group"
@@ -276,7 +276,7 @@
   "outputs": {
    "time_courses": {}
   },
-  "category": "simple_functions",
+  "category": "simple",
   "module_name": null,
   "uses_freesurfer": false
  }
