@@ -45,11 +45,15 @@ Wheels and source distributions explicitly include the package and its resources
 Versioning uses Git tags via Hatch-VCS, with a fallback for untagged source copies;
 source distributions retain the built version when rebuilt without Git.
 
+To release a version, [create a release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+on GitHub with a new tag such as `v0.1.0`. The workflow `release.yml` then builds the
+package and attaches it to the release.
+
+To build it yourself:
+
 ```shell
-python -m pip install build twine
+python -m pip install build
 python -m build
-python -m twine check dist/*
-python -m twine upload dist/*
 ```
 
 Review the version, dependencies, licensing and package-index name before release.
