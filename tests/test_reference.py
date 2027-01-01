@@ -3,7 +3,7 @@
 import mne
 import numpy as np
 
-from mne_nodes_simple_functions.simple_functions import average_reference_raw
+from mne_nodes_simple.simple_functions import average_reference_raw
 
 
 def test_average_reference_raw():
